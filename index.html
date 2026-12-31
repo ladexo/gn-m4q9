@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="robots" content="noindex,nofollow"><title>For Mum 🌙</title>
+<meta name="robots" content="noindex,nofollow"><title>For Mama 🌙</title>
 <meta name="theme-color" content="#05051a">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -25,15 +25,15 @@ button{font-family:Quicksand;font-weight:600;font-size:15px;color:#fff;backgroun
 @keyframes fall{to{transform:translateY(115vh) rotate(360deg);opacity:.2}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="ui"><div class="top"><h1 id="title">Hey Mum ✨</h1><div class="hint" id="hint">tap the glowing stars, one by one</div></div></div>
+<div id="ui"><div class="top"><h1 id="title">Mama… tap the stars ✨</h1><div class="hint" id="hint">tap the glowing stars, one by one</div></div></div>
 <div id="line"></div>
-<div id="final"><div id="type"></div><div id="sig">Thank you for everything. Sleep well. — Ladexo 💜</div></div>
+<div id="final"><div id="type"></div><div id="sig">I love you more than all these stars combined.<br>Sleep well. — Ladexo 💛</div></div>
 <div class="btns" id="btns"><button id="kiss">Send a goodnight hug 🤗</button><button id="again">Replay 🌙</button></div>
-<div id="start"><div class="env">💌</div><p>Your son made something just for you, Mum</p><button id="open">Open it 🌙</button></div>
+<div id="start"><div class="env">💌</div><p>Your son made something just for you, Mama</p><button id="open">Open it 🌙</button></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2);
 function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
-const lines=["Of all the stars out here, you're the one who taught me to shine ✨","Everything good in me started with you 🌱","Your prayers carried me further than you know 🙏🏾","Thank you for every sacrifice, seen and unseen 💛","Your laugh still makes everything feel okay 🎶","I'm proud to be your child, always 🌸","You're my first home and my forever one 🏡","I love you, Mum. Always. 💜"];
+const lines=["Of all the stars out here, you were my first light ✨","Everything good in me, I learned from you, Mama 🌱","Thank you for every sacrifice I saw, and all the ones I didn't 💛","Your prayers carried me further than you know 🙏🏾","Your hugs still fix everything 🤗","I'm proud to be your son 🌸","Every win I have is your win too 🏆","I'd choose you as my Mama in every lifetime 💛"];
 const bg=[...Array(260)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.2,p:Math.random()*6.28,s:Math.random()*.03+.005}));
 let stars=[],phase='intro',t0=0,shoots=[],moonY=1.3,lit=0,audio=null;
 function heartPt(i,n){const a=i/n*Math.PI*2;return{x:16*Math.pow(Math.sin(a),3),y:-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))}}
@@ -62,7 +62,7 @@ function showLine(s){const l=$('line');l.style.opacity=0;setTimeout(()=>{l.textC
 c.addEventListener('pointerdown',e=>{if(phase!='tap')return;const s=stars.find(s=>!s.on&&Math.hypot(s.x-e.clientX,s.y-e.clientY)<38);if(!s)return;
 s.on=true;lit++;chime(lit);showLine(lines[stars.indexOf(s)]);if(navigator.vibrate)navigator.vibrate(15);
 if(lit==stars.length){$('hint').style.opacity=0;setTimeout(()=>{phase='gather';$('line').style.opacity=0},2600);setTimeout(finale,4200)}});
-function finale(){phase='final';makeHeart();$('title').style.opacity=0;typeIt("Goodnight, Mum 🌙<br>I love you",()=>{$('sig').style.opacity=1;$('btns').classList.add('on')})}
+function finale(){phase='final';makeHeart();$('title').style.opacity=0;typeIt("Goodnight, Mama 🌙<br>I love you",()=>{$('sig').style.opacity=1;$('btns').classList.add('on')})}
 function typeIt(s,done){const el=$('type');el.innerHTML='';let i=0;const parts=s.split(/(<br>)/);let out='';const chars=[];parts.forEach(p=>p=='<br>'?chars.push(p):chars.push(...Array.from(p)));
 (function step(){if(i>=chars.length)return done&&done();out+=chars[i++];el.innerHTML=out;setTimeout(step,chars[i-1]==' '?60:110)})()}
 function rain(n=40){for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['💜','💖','💕','✨','💗'][i%5];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*24)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6500)},i*70)}
